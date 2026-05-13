@@ -1,0 +1,24 @@
+{
+  "overview": "ClientHub is a two-sided project portal where service providers manage work orders and clients look up their project status using a Work Order ID. Admins log in to create and update work orders, upload files, and track activity. Clients simply enter their Work Order number to view their progress, download documents, upload files, and check the activity log — no login required.",
+  "features": [
+    "Admin dashboard with Internet Identity login to manage multiple work orders",
+    "Work order status tracking with 5-stage progress stepper",
+    "Document vault with categorized files (Contracts, Photos, Invoices)",
+    "Client file upload area for submitting photos or signed documents",
+    "Activity log timeline showing status changes and file uploads",
+    "Client portal with work order number lookup (no login needed)",
+    "Advertisement banners on all pages loading from remote URLs",
+    "Navigation menu in header and footer with external links",
+    "Trust indicators: shield, padlock, and Secure Connection badge",
+    "Mobile-responsive design with indigo/slate color palette"
+  ],
+  "category": "productivity",
+  "tags": [
+    "client-portal",
+    "work-orders",
+    "admin-dashboard",
+    "file-management",
+    "project-tracking"
+  ],
+  "last_updated": "2026-05-13T05:15:25.074Z"
+}

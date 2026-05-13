@@ -1,0 +1,81 @@
+type WorkOrderView = 
+ record {
+   activityLog: vec ActivityEntry;
+   clientName: text;
+   createdAt: int;
+   estimatedFinishDate: text;
+   files: vec FileRecord;
+   id: WorkOrderId;
+   projectDescription: text;
+   status: WorkOrderStatus;
+   updatedAt: int;
+ };
+type WorkOrderStatus = 
+ variant {
+   Approval;
+   Completed;
+   Consultation;
+   FinalReview;
+   WorkInProgress;
+ };
+type WorkOrderId = text;
+type FileRecord = 
+ record {
+   category: FileCategory;
+   id: text;
+   name: text;
+   size: nat;
+   storageKey: text;
+   uploadedAt: int;
+   uploadedBy: text;
+ };
+type FileCategory = 
+ variant {
+   ClientUploads;
+   Contracts;
+   Invoices;
+   Photos;
+ };
+type ActivityEntry = 
+ record {
+   actionType: text;
+   description: text;
+   id: text;
+   timestamp: int;
+ };
+service : {
+  addFileRecord: (workOrderId: WorkOrderId, file: FileRecord) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  createWorkOrder: (id: WorkOrderId, clientName: text, description: text,
+   status: WorkOrderStatus, estimatedFinish: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  deleteFile: (workOrderId: WorkOrderId, fileId: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  deleteWorkOrder: (id: WorkOrderId) -> (variant {
+                                           err: text;
+                                           ok;
+                                         });
+  getWorkOrder: (id: WorkOrderId) ->
+   (variant {
+      err: text;
+      ok: WorkOrderView;
+    }) query;
+  isAdmin: () -> (bool) query;
+  listWorkOrders: () -> (vec WorkOrderView);
+  setAdminPrincipal: () -> ();
+  updateWorkOrder: (id: WorkOrderId, clientName: text, description: text,
+   status: WorkOrderStatus, estimatedFinish: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+}

@@ -1,0 +1,47 @@
+// Version: 1.0.0
+type ActivityEntry__154676176 =
+  {actionType : Text; description : Text; id : Text; timestamp : Int};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FileCategory__483482865 =
+  {#ClientUploads; #Contracts; #Invoices; #Photos};
+type FileRecord__807828341 =
+  {
+    category : FileCategory__483482865;
+    id : Text;
+    name : Text;
+    size : Nat;
+    storageKey : Text;
+    uploadedAt : Int;
+    uploadedBy : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type WorkOrderId__541464013 = Text;
+type WorkOrderStatus__742052869 =
+  {#Approval; #Completed; #Consultation; #FinalReview; #WorkInProgress};
+type WorkOrder__212026234 =
+  {
+    var activityLog : [ActivityEntry__154676176];
+    var clientName : Text;
+    createdAt : Int;
+    var estimatedFinishDate : Text;
+    var files : [FileRecord__807828341];
+    id : WorkOrderId__541464013;
+    var projectDescription : Text;
+    var status : WorkOrderStatus__742052869;
+    var updatedAt : Int
+  };
+actor {
+  stable adminState : {var admin : ?Principal};
+  stable orders :
+    {
+      var root : Node__46230540<WorkOrderId__541464013, WorkOrder__212026234>;
+      var size : Nat__490723111
+    }
+};
